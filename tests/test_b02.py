@@ -58,13 +58,20 @@ def test_instrument_vs_model_fingerprints_differ():
         cut_square_ledger(C, y_inst)["dominant_pair"]
 
 
-def test_certificate_pin_reproduces():
-    r = subprocess.run([sys.executable, os.path.join(CAMP, "run_b02.py")],
+def test_certificate_pin_reproduces(tmp_path):
+    from verify_b02_replay import load_json, verify_replay
+    reference = os.path.join(ROOT, "results", "B02_CERTIFICATE.json")
+    pinned_bytes = open(reference, "rb").read()
+    fresh = tmp_path / "B02.actual.json"
+    r = subprocess.run([sys.executable, os.path.join(CAMP, "run_b02.py"),
+                        "--output", str(fresh)],
                        capture_output=True, text=True, check=True)
-    with open(os.path.join(ROOT, "results", "B02_CERTIFICATE.json")) as f:
-        cert = json.load(f)
+    cert = load_json(fresh)
     assert cert["_pin"] in r.stdout
+    assert verify_replay(load_json(reference), cert) > 50
+    assert open(reference, "rb").read() == pinned_bytes
     for k in ("B02A_EXACT_IDENTITY_T31", "B02B_CONTRACTIVE_LEDGER_T41",
               "B02C_CLEAN_DECODER_ADEQUACY",
               "B02D_CONTAMINATION_LOCALIZATION"):
         assert cert[k]["status"] == "PASS_CONTROL"
+

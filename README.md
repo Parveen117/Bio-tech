@@ -159,7 +159,7 @@ Honest finding recorded in the certificate: the three model-level
 drifts share one transverse fingerprint because they all act through
 the stability scalar — localization discriminates contamination
 CLASSES (model-side vs instrument-side), not individual model drifts.
-Certificate: `results/B02_CERTIFICATE.json` (pinned; CI diffs it).
+Certificate: `results/B02_CERTIFICATE.json` (historical pinned reference, unchanged). **20 December 2026 replay correction:** CI writes the fresh B02 record separately and independently validates both payload SHA-256 pins with [the replay verifier](campaigns/B02_CUT_SQUARE_RESPONSE/verify_b02_replay.py). Exact schema, metadata, event counts, fingerprints and statuses remain mandatory. Only computed floating-point diagnostics allow narrow replay bounds: 1e-14 absolute on identity residuals, 1e-24 absolute on clean transverse share, and 1e-10 relative / 1e-24 absolute on other shares. The original identity, clean-decoder, contamination, and exact B01 gates remain, and the fresh record is retained as an artifact. This resolves observed last-digit rounding drift without replacing the historical evidence or asserting experimental validation.
 
 ## Next rung — B01E experimental (open)
 
@@ -195,3 +195,4 @@ python -m pip install numpy pytest
 python -m pytest tests -q
 python campaigns/B01_PLUCKER_BIO_RESPONSE/run_b01.py
 ```
+
