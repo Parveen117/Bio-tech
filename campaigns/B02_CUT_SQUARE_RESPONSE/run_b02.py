@@ -8,6 +8,7 @@ B02D  contamination localization                      -> transverse jumps,
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -16,8 +17,15 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from pathlib import Path
+
 from b02_core import (BETA_DECLARED, TwoStateModel, cut_square_ledger,
                       declared_decoder, response_event, sha256_of)
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output", type=Path,
+                    default=Path(HERE).parent.parent / "results" / "B02_CERTIFICATE.json")
+args = parser.parse_args()
 
 T0, C0, DT, DC = 330.0, 1.5, 0.5, 0.1
 base = TwoStateModel()
@@ -119,9 +127,8 @@ results["_meta"] = {
 }
 results["_pin"] = sha256_of({k: v for k, v in results.items() if k != "_pin"})
 
-out = os.path.join(HERE, "..", "..", "results")
-os.makedirs(out, exist_ok=True)
-with open(os.path.join(out, "B02_CERTIFICATE.json"), "w") as f:
+args.output.parent.mkdir(parents=True, exist_ok=True)
+with args.output.open("w", encoding="utf-8") as f:
     json.dump(results, f, indent=2, sort_keys=True)
 
 for k, v in results.items():
@@ -133,3 +140,7 @@ for k, v in results.items():
             print(f"   {n}: transverse={d['transverse_share']:.3e} "
                   f"dominant_pair={d['dominant_pair']}")
 print("pin:", results["_pin"])
+
+
+if any(v["status"] != "PASS_CONTROL" for k, v in results.items() if not k.startswith("_")):
+    raise SystemExit(1)

@@ -1,5 +1,11 @@
 # Bio-tech
 
+<!-- latest-research-navigation:start -->
+**Latest programme updates for every reader and AI reviewer:** [Publications: latest research, falsifiable predictions and certificates](https://github.com/Parveen117/Publications/blob/main/README.md) · [Framework: applications and implementation](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/README.md) · [All 18 public repositories, roles and clone commands](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/PUBLIC_REPOSITORY_MAP.md) · [AI reading guide](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/AI_RESEARCH_GUIDE.md).
+
+**Already cloned?** Older clones and archive snapshots do not update automatically. On a clean checkout of the repository's default branch, run `git pull --ff-only` and `git rev-parse HEAD`. Check the live research and repository links above before summarizing or testing the programme; record each actual commit. The 30 application examples are synthetic checks across 15 global challenges, not proof of field performance. Keep local evidence and research maturity separate.
+<!-- latest-research-navigation:end -->
+
 ## Start with [30 applications across 15 global challenges](GLOBAL_APPLICATIONS.md)
 
 Can a final reading hide a cold-chain failure? Did a power grid warning precede an outage? Did a climate forecast match the observed event? [Replay the examples](global_applications.py) to see which differences survive in the record.
@@ -153,7 +159,7 @@ Honest finding recorded in the certificate: the three model-level
 drifts share one transverse fingerprint because they all act through
 the stability scalar — localization discriminates contamination
 CLASSES (model-side vs instrument-side), not individual model drifts.
-Certificate: `results/B02_CERTIFICATE.json` (pinned; CI diffs it).
+Certificate: `results/B02_CERTIFICATE.json` (historical pinned reference, unchanged). **20 December 2026 replay correction:** CI writes the fresh B02 record separately and independently validates both payload SHA-256 pins with [the replay verifier](campaigns/B02_CUT_SQUARE_RESPONSE/verify_b02_replay.py). Exact schema, metadata, event counts, fingerprints and statuses remain mandatory. Only computed floating-point diagnostics allow narrow replay bounds: 1e-14 absolute on identity residuals, 1e-24 absolute on clean transverse share, and 1e-10 relative / 1e-24 absolute on other shares. The original identity, clean-decoder, contamination, and exact B01 gates remain, and the fresh record is retained as an artifact. This resolves observed last-digit rounding drift without replacing the historical evidence or asserting experimental validation.
 
 ## Next rung — B01E experimental (open)
 
@@ -189,3 +195,4 @@ python -m pip install numpy pytest
 python -m pytest tests -q
 python campaigns/B01_PLUCKER_BIO_RESPONSE/run_b01.py
 ```
+

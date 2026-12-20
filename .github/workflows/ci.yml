@@ -13,5 +13,12 @@ jobs:
       - name: regenerate certificate and diff against pinned
         run: |
           python campaigns/B01_PLUCKER_BIO_RESPONSE/run_b01.py
-          python campaigns/B02_CUT_SQUARE_RESPONSE/run_b02.py
+          python campaigns/B02_CUT_SQUARE_RESPONSE/run_b02.py --output "$RUNNER_TEMP/B02_CERTIFICATE.actual.json"
+          python campaigns/B02_CUT_SQUARE_RESPONSE/verify_b02_replay.py results/B02_CERTIFICATE.json "$RUNNER_TEMP/B02_CERTIFICATE.actual.json"
           git diff --exit-code results/B01_CERTIFICATE.json results/B02_CERTIFICATE.json
+
+      - name: Upload fresh B02 certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: b02-fresh-certificate
+          path: ${{ runner.temp }}/B02_CERTIFICATE.actual.json
